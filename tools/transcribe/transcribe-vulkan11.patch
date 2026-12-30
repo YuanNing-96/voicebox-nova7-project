@@ -1,0 +1,26 @@
+--- transcribe.cpp/ggml/src/ggml-vulkan/ggml-vulkan.cpp	2026-12-30 22:52:41.873663099 +0800
++++ transcribe-src/ggml/src/ggml-vulkan/ggml-vulkan.cpp	2026-12-30 23:07:42.497259378 +0800
+@@ -5913,7 +5913,7 @@
+ 
+     uint32_t api_version = vk::enumerateInstanceVersion();
+ 
+-    if (api_version < VK_API_VERSION_1_2) {
++    if (api_version < VK_API_VERSION_1_1) {
+         GGML_LOG_ERROR("ggml_vulkan: Error: Vulkan 1.2 required.");
+         throw vk::SystemError(vk::Result::eErrorFeatureNotPresent, "Vulkan 1.2 required");
+     }
+--- transcribe.cpp/ggml/src/ggml-vulkan/vulkan-shaders/vulkan-shaders-gen.cpp	2026-12-30 22:52:43.503672581 +0800
++++ transcribe-src/ggml/src/ggml-vulkan/vulkan-shaders/vulkan-shaders-gen.cpp	2026-12-30 23:10:11.354567005 +0800
+@@ -351,7 +351,11 @@
+     // coopmat2 and the maintenance1 GDN coopmat1 variants need SPIR-V 1.6 (vulkan1.3)
+     const bool needs_spv16 = name.find("_cm2") != std::string::npos ||
+                              name.find("gated_delta_net_f32_cm1") != std::string::npos;
+-    std::string target_env = needs_spv16 ? "--target-env=vulkan1.3" : "--target-env=vulkan1.2";
++    // flash_attn uses explicit-layout shared memory (SPIR-V 1.4 / Vulkan 1.2);
++    // everything else can target Vulkan 1.1 so Vulkan-1.1 devices (Mali-G77) work.
++    const bool needs_spv12 = in_path.find("flash_attn") != std::string::npos || name.find("_bda") != std::string::npos;
++    std::string target_env = needs_spv16 ? "--target-env=vulkan1.3"
++        : (needs_spv12 ? "--target-env=vulkan1.2" : "--target-env=vulkan1.1");
+ 
+     #ifdef _WIN32
+         std::vector<std::string> cmd = {GLSLC, "-fshader-stage=compute", target_env, "\"" + in_path + "\"", "-o", "\"" + out_path + "\""};

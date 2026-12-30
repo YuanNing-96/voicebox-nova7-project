@@ -1,0 +1,40 @@
+# Build outputs
+.gradle/
+build/
+android/local.properties
+android/app/.cxx/
+server/voicebox-server
+*.o
+*.a
+
+# Local / private overrides
+config/local/
+.env
+.env.*
+
+# Models and audio (large, not redistributed)
+*.gguf
+*.onnx
+*.wav
+*.pcm
+*.bin
+
+# Logs, caches, editors
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+*.swp
+
+# Release assets (binaries are attached to GitHub Releases, not committed)
+dist/
+android/app/src/main/jniLibs/arm64-v8a/libtranscribe-cli.so
+
+# Native GPU STT build output
+tools/transcribe/transcribe-src/build-android/
+
+# Local archive (not part of git): offline AARs and similar dependencies.
+# See docs/BUILD.md for the offline build switch.
+vendor/
+android/app/libs/*.aar

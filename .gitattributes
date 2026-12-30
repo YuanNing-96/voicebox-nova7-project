@@ -1,0 +1,14 @@
+* text=auto
+
+# Shell scripts must keep LF endings.
+*.sh text eol=lf
+*.kts text eol=lf
+*.md text eol=lf
+
+# Prebuilt artifacts / models (most are gitignored)
+*.apk binary
+*.aar binary
+*.so binary
+*.gguf binary
+*.onnx binary
+*.zip binary

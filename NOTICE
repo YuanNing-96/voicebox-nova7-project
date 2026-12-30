@@ -1,0 +1,37 @@
+VoiceBox
+Copyright (C) 2026 VoiceBox contributors
+
+This project is licensed under the GNU Affero General Public License v3.0.
+See LICENSE for the full license text.
+
+Third-party components
+----------------------
+
+This project uses, includes, or distributes the following third-party works:
+
+- transcribe.cpp (MIT) and ggml (MIT)
+  GPU speech-to-text engine. The source snapshot is in
+  tools/transcribe/transcribe-src/ (upstream commit
+  fcdf11ce393741db1bf7a84c9d3b6d74c6684866, transcribe.cpp 0.6.0), with the local
+  Vulkan 1.1 compatibility patch applied. Upstream license texts are retained in
+  that directory. Prebuilt libtranscribe-cli.so is distributed through GitHub
+  Releases, not in git.
+
+- sherpa-onnx 2.0.4 (Apache-2.0), including ONNX Runtime (MIT)
+  CPU speech recognition / TTS dependency. The Android build resolves
+  com.github.k2-fsa.sherpa-onnx:sherpa-onnx:v2.0.4 from JitPack. An offline AAR
+  archive may be kept locally at vendor/sherpa-onnx-v2.0.4.aar (not in git).
+  Native libraries extracted from it are used by the C++ server.
+
+- NanoHTTPD 2.3.1 (BSD-3-Clause)
+  HTTP server used inside the Android app.
+
+- Kotlin, AndroidX, and the Android Gradle Plugin (Apache-2.0)
+  Build and runtime dependencies of the Android app.
+
+Models (Qwen3-ASR, SenseVoice, melo TTS) are not distributed in this repository
+or in the APK; their licenses are listed in THIRD_PARTY_NOTICES.md.
+
+See THIRD_PARTY_NOTICES.md for component details and upstream links. Full
+license texts and copyright notices are available from the respective upstream
+projects and from the files retained in tools/transcribe/transcribe-src/.
